@@ -1,1 +1,1 @@
-"""Tap the Plant local assessment API."""
+"""CropClue local assessment API."""

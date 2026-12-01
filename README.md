@@ -1,4 +1,4 @@
-# Tap the Plant
+# CropClue
 
 A mobile-friendly crop field guide. Select a part of the plant illustration, describe a symptom, and receive a field check with supporting guide passages when available. Follow-up questions refine the check. Saved cases stay in the current browser. Optional weather uses the town you select with Open-Meteo.
 
