@@ -12,7 +12,13 @@ Original CropClue code and documentation are licensed under the [MIT License](LI
 
 The included excerpts from Phil Taylor's *Plantwise Diagnostic Field Guide* (CABI, 2015) remain under CABI's Creative Commons Attribution-Noncommercial terms. This includes excerpt files, compiled source quotations, and matching source text in the diagnostic rules. See [third-party notices](THIRD_PARTY_NOTICES.md) for attribution, processing details, and commercial-use restrictions on that material.
 
-## Run locally
+## Open on a phone or another device
+
+Open [the hosted CropClue field guide](https://cropclue.unitedcuckoo8.chatgpt.site). The site currently requires the owner's ChatGPT account. Additional visitors need access through the site's sharing settings. GitHub repository access and website access are configured independently.
+
+The hosted version provides the compiled guided checks described below.
+
+## Run locally on your computer
 
 From the repository root with Python 3.10 or later:
 
@@ -20,7 +26,9 @@ From the repository root with Python 3.10 or later:
 python -m backend.server
 ```
 
-Open [the local field guide](http://127.0.0.1:8784). To choose another port, run `python -m backend.server 8785`. The standard-library server binds to loopback. No API key or package installation is needed for keyword retrieval.
+Keep the Python server running and open [the local field guide](http://127.0.0.1:8784) in a browser on that same computer. The address `127.0.0.1` always refers to the device opening the link. On an Android phone, it refers to the phone itself, so use the hosted link above for phone access.
+
+To choose another port, run `python -m backend.server 8785`. The standard-library server binds to loopback. No API key or package installation is needed for keyword retrieval.
 
 For a first check, choose **Fruit**, **Cracking**, and enter **Tomato**. Select **A patch of plants** to see how the next observation changes. Open **Saved cases** to revisit it.
 
