@@ -1,0 +1,52 @@
+# Tap the Plant
+
+A mobile-friendly crop field guide. Select a part of the plant illustration, describe a symptom, and receive a field check with supporting guide passages when available. Follow-up questions refine the check. Saved cases stay in the current browser. Optional weather uses the town you select with Open-Meteo.
+
+## Run locally
+
+From the repository root with Python 3.10 or later:
+
+```sh
+python -m backend.server
+```
+
+Open [the local field guide](http://127.0.0.1:8784). To choose another port, run `python -m backend.server 8785`. The standard-library server binds to loopback. No API key or package installation is needed for keyword retrieval.
+
+For a first check, choose **Fruit**, **Cracking**, and enter **Tomato**. Select **A patch of plants** to see how the next observation changes. Open **Saved cases** to revisit it.
+
+## Document retrieval and models
+
+The clone includes six short excerpt files from the project's existing *Diagnostic field guide* passages. They support a small set of leaf and water-stress observations. For the full collection, set `AGRICULTURE_DATA_DIR` to your local agriculture project directory before starting the server. On PowerShell:
+
+```powershell
+$env:AGRICULTURE_DATA_DIR = 'C:\path\to\Agriculture'
+python -m backend.server
+```
+
+The directory can contain `Documents/Crop_health/chunk_*.txt`, `Documents/Soil_fertilizer/chunk_*.txt`, and a compatible `vector_store/`. Keyword search reads the text directly. For optional semantic search, run `python -m pip install -r requirements-optional.txt`. Run `python scripts/build_index.py` to build a fresh index and cache the MiniLM embedding model. The first model download requires internet access. Move an existing index aside before rebuilding.
+
+To use optional cloud assessment, set `GEMINI_API_KEY` in your environment. With a configured key, the local backend can send the assessment details and retrieved passages to Gemini. `.env.example` lists the supported settings. The server reads shell environment variables.
+
+## Static hosting
+
+Serve `frontend/` over HTTP to use the compiled guided checks on a static host:
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1 --directory frontend
+```
+
+The static guide follows the selected symptom and follow-up answers. The Python API additionally uses free-text observations and retrieves from the available library. Regenerate the static checks from the configured guide collection with `python scripts/build_field_guide.py`. Weather needs internet access in either mode.
+
+## Development
+
+- `frontend/` contains the interface, interactive plant illustration, and compiled checks.
+- `backend/` contains the HTTP API, part-specific assessments, diagnostic rules, and evidence retrieval.
+- `scripts/` contains the optional index builder and the static guide compiler.
+- `examples/guide-excerpts/` contains the small starter library. Filenames retain the source identifiers used in citations.
+- `tests/` covers assessments, citations, and the local HTTP entry point.
+
+Run tests from the repository root:
+
+```sh
+python -m unittest discover -s tests -v
+```

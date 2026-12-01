@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+*.sqlite*
+.field_notebook/
+Documents/
+vector_store/
+*.safetensors
+*.pt
+*.pem
+*.key
+.DS_Store

@@ -1,0 +1,6 @@
+# Semantic retrieval, building a Chroma index, and optional Gemini generation.
+sentence-transformers
+huggingface-hub
+langchain-chroma
+langchain-community
+google-generativeai

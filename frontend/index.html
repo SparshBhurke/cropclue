@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9faf5"><title>Tap the Plant · Field guide</title>
+<link rel="stylesheet" href="styles.css"><script type="module" src="field-guide.js"></script></head>
+<body>
+<header><div class="bar"><a href="#inspect" class="brand"><i aria-hidden="true"></i>Tap the Plant</a>
+<nav aria-label="Main navigation"><a href="#inspect" id="inspect-link" aria-current="page">Field guide</a><a href="#saved" id="saved-link">Saved cases</a></nav></div></header>
+<main>
+<section id="inspect">
+ <div class="intro"><h1>Where do you see <em>a change?</em></h1>
+ <p>Tap the affected part of the plant to start your field check.</p></div>
+ <div class="workspace">
+  <figure>
+   <figcaption><strong>Plant anatomy</strong><span>Tomato illustration</span></figcaption>
+   <div class="plate" role="group" aria-label="Interactive plant diagram">
+    <canvas aria-hidden="true"></canvas>
+    <button class="tag leaf" data-part="Leaf">Leaf</button><button class="tag stem" data-part="Stem">Stem</button>
+    <button class="tag fruit" data-part="Fruit">Fruit</button><button class="tag roots" data-part="Roots">Roots</button>
+   </div>
+   <div class="plate-foot"><span>Symptoms in several parts?</span><button class="whole" data-part="Whole plant">Whole plant</button></div>
+  </figure>
+  <section class="panel" id="entry" aria-labelledby="panel-title">
+   <div id="pick"><h2 id="panel-title">Choose a plant part</h2><p>Select from the diagram or the list below.</p><div id="part-list" class="part-list"></div></div>
+   <form id="observation" hidden>
+    <button type="button" id="change" class="quiet">Change plant part</button>
+    <h2 id="symptom-title" tabindex="-1"></h2><fieldset><legend>Visible symptoms</legend><div id="symptoms" class="chips"></div></fieldset>
+    <label for="crop">Crop name</label><input id="crop" maxlength="80" required placeholder="e.g. Tomato" autocomplete="off">
+    <label for="note" id="note-label">Field notes <small>(optional)</small></label><textarea id="note" maxlength="1500" rows="2"></textarea>
+    <details><summary>Timing and local weather</summary><label for="onset">First noticed</label><input type="date" id="onset">
+    <label for="town">Nearest town</label><div class="inline"><input id="town" maxlength="100"><button type="button" id="find">Find town</button></div>
+    <select id="places" aria-label="Matching towns" hidden></select><p id="weather-status" role="status"></p></details>
+    <button class="primary" id="submit">Get field check</button>
+   </form>
+   <p id="status" role="status"></p>
+  </section>
+ </div>
+</section>
+<section id="case" hidden><div id="case-body" class="reading"></div></section>
+<section id="saved" hidden><div class="reading"><h1>Saved <em>cases</em></h1><p>Field observations saved in this browser.</p><div id="saved-list"></div></div></section>
+</main>
+<template id="part-row"><button class="part-row" type="button"><span class="art" aria-hidden="true"></span><span class="words"><strong></strong><small></small></span><span class="selector" aria-hidden="true"></span></button></template>
+</body></html>
