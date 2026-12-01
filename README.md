@@ -2,6 +2,16 @@
 
 A mobile-friendly crop field guide. Select a part of the plant illustration, describe a symptom, and receive a field check with supporting guide passages when available. Follow-up questions refine the check. Saved cases stay in the current browser. Optional weather uses the town you select with Open-Meteo.
 
+## Research status
+
+CropClue is an academic research prototype. Its guided checks cover a limited set of symptoms and have not been validated for diagnostic accuracy. The hosted version uses predefined checks. The local backend supports document retrieval and optional Gemini generation. Results require confirmation by a qualified agricultural adviser.
+
+## License and attribution
+
+Original CropClue code and documentation are licensed under the [MIT License](LICENSE), copyright © 2026 Sparsh Bhurke.
+
+The included excerpts from Phil Taylor's *Plantwise Diagnostic Field Guide* (CABI, 2015) remain under CABI's Creative Commons Attribution-Noncommercial terms. This includes excerpt files, compiled source quotations, and matching source text in the diagnostic rules. See [third-party notices](THIRD_PARTY_NOTICES.md) for attribution, processing details, and commercial-use restrictions on that material.
+
 ## Run locally
 
 From the repository root with Python 3.10 or later:
