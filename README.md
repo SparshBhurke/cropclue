@@ -1,5 +1,7 @@
 # CropClue
 
+**[Open the live CropClue app](https://cropclue.onrender.com)** — no ChatGPT account required. Desktop browser release; Android is not ready.
+
 A crop field guide for desktop browsers. Select a part of the plant illustration, describe a symptom, and receive a field check with supporting guide passages when available. Follow-up questions refine the check. Saved cases stay in the current browser. Optional weather uses the town you select with Open-Meteo.
 
 ## Research status
@@ -17,6 +19,10 @@ The included excerpts from Phil Taylor's *Plantwise Diagnostic Field Guide* (CAB
 The current release is intended for desktop use. **The Android version is not ready.**
 
 ## Deploy on Render
+
+The project is live at **https://cropclue.onrender.com**. Verified on 3 December 2026: homepage, Python runtime, Fruit/Cracking assessment, follow-up answer, and saved-case reopening. These checks establish software behavior, not diagnostic accuracy.
+
+Use the Blueprint below to deploy your own copy.
 
 [Deploy CropClue on Render](https://render.com/deploy?repo=https://github.com/SparshBhurke/cropclue)
 
