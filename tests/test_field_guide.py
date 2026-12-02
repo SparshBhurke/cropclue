@@ -1,5 +1,7 @@
 import json
 import os
+import subprocess
+import sys
 import threading
 import unittest
 from functools import partial
@@ -15,6 +17,25 @@ FRONTEND = Path(__file__).resolve().parents[1] / "frontend"
 
 
 class FieldGuideTests(unittest.TestCase):
+    def test_hosted_startup(self):
+        env = {**os.environ, "HOST":"0.0.0.0", "PORT":"0",
+               "GEMINI_API_KEY":"", "GOOGLE_API_KEY":""}
+        process = subprocess.Popen([sys.executable, "-m", "backend.server"],
+                                   cwd=FRONTEND.parent, env=env,
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        timeout = threading.Timer(10, process.kill)
+        timeout.start()
+        try:
+            startup = process.stdout.readline().strip()
+            self.assertTrue(startup.startswith("Field guide on http://0.0.0.0:"), startup)
+            port = int(startup.rsplit(":", 1)[1])
+            with urlopen(f"http://127.0.0.1:{port}/runtime.json", timeout=5) as response:
+                self.assertTrue(json.load(response)["python"])
+        finally:
+            timeout.cancel()
+            process.terminate()
+            process.communicate(timeout=5)
+
     def test_leaf_citation(self):
         case = {"plant_part":"Leaf", "crop":"Wheat", "symptom":"Older leaves are evenly yellow",
                 "answers":[]}

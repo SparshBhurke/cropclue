@@ -1,6 +1,7 @@
 """Run the field guide with the local Python assessment and document index."""
 import json
 import math
+import os
 import sys
 from datetime import date
 from functools import partial
@@ -77,7 +78,8 @@ class Guide(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8784
-    with ThreadingHTTPServer(("127.0.0.1", port), partial(Guide, directory=str(HERE.parent / "frontend"))) as http:
-        print(f"Field guide on http://127.0.0.1:{http.server_port}", flush=True)
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else int(os.environ.get("PORT", "8784"))
+    host = os.environ.get("HOST", "127.0.0.1")
+    with ThreadingHTTPServer((host, port), partial(Guide, directory=str(HERE.parent / "frontend"))) as http:
+        print(f"Field guide on http://{host}:{http.server_port}", flush=True)
         http.serve_forever()
