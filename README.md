@@ -1,6 +1,6 @@
 # CropClue
 
-**[Open the live CropClue app](https://cropclue.onrender.com)** — no ChatGPT account required. Desktop browser release; Android is not ready.
+**[Open the live CropClue app](https://cropclue.onrender.com)** — Desktop browser release; Android is not ready.
 
 A crop field guide for desktop browsers. Select a part of the plant illustration, describe a symptom, and receive a field check with supporting guide passages when available. Follow-up questions refine the check. Saved cases stay in the current browser. Optional weather uses the town you select with Open-Meteo.
 
